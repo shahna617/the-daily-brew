@@ -1,58 +1,45 @@
-# ☕ The Daily Brew
+# The Daily Brew ☕
 
-A beautiful and responsive coffee shop landing page built using HTML and CSS.
+A responsive café website built using HTML, CSS, and JavaScript.
 
-## 🌿 About the Project
+## About the Project
 
-The Daily Brew is a café website concept designed to showcase a cozy coffee shop experience with elegant visuals, warm colors, and a clean layout.
+The Daily Brew is a café website where customers can explore menu items, add products to a shopping cart, adjust quantities, and place an order through a checkout form.
 
-## ✨ Features
+## Features
 
-- Responsive navigation bar
-- Attractive hero section
-- About / Our Story section
-- Signature coffee menu
-- Visit Us section with image gallery
-- Contact information
-- Footer with social media links
-- CSS hover effects and animations
-- Responsive layouts for different screen sizes
+- Responsive café website design
+- Home, About, Menu, and Visit Us sections
+- Interactive shopping cart
+- Add and remove products
+- Increase and decrease product quantities
+- Automatic cart total calculation
+- Checkout form with customer details
+- Order confirmation message
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - HTML5
 - CSS3
-- CSS Flexbox
-- CSS Grid
-- CSS Media Queries
-- CSS Transitions and Animations
+- JavaScript
 
-## 📁 Project Structure
+## Project Status
 
-```text
-the-daily-brew/
-│
-├── index.html
-├── style.css
-├── README.md
-│
-└── images/
-    ├── cafe-story.jpg
-    ├── cafe-exterior.jpg
-    ├── coffee-making.jpg
-    └── cafe-interior.jpg
-```
+Frontend completed. Backend development with Python and Flask is planned for a future stage.
 
-## 🚀 How to Run
+## How to Run
 
-1. Clone or download this repository.
+1. Download or clone this repository.
 2. Open the project folder.
 3. Open `index.html` in your browser.
 
-## 🎯 Project Goal
+## Future Improvements
 
-To improve my HTML and CSS skills by building a real-world landing page project.
+- Python and Flask backend
+- Database integration
+- Saving customer orders
+- Admin dashboard
 
 ---
 
-Made with ❤️ and ☕
+Created as part of my Full Stack Development learning journey.

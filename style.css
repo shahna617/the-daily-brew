@@ -783,3 +783,264 @@ img {
     }
 
 }
+#order-message {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f5eee6;
+    border-radius: 10px;
+    color: #5c4033;
+    text-align: center;
+}
+
+#order-message:empty {
+    display: none;
+}
+
+/* ===================================
+   THE DAILY BREW - FINAL STYLING
+=================================== */
+
+/* General button styling */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* Add to Cart buttons */
+
+.add-to-cart {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--coffee);
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: var(--olive);
+    transform: translateY(-3px);
+}
+
+
+/* Shopping Cart */
+
+.cart-section {
+    max-width: 850px;
+    margin: 70px auto 40px;
+    padding: 35px;
+    background-color: var(--cream);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.cart-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--olive);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.cart-section > p {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+
+/* Individual cart item */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #d8d0c3;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cart-item-info strong {
+    color: var(--olive);
+}
+
+.cart-item-info span {
+    font-size: 13px;
+    color: #777;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-item-controls button {
+    border: none;
+    background-color: var(--olive);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 6px;
+}
+
+.cart-item-controls .remove-btn {
+    background-color: #a34b3e;
+}
+
+.item-subtotal {
+    color: var(--coffee);
+}
+
+
+/* Cart total */
+
+.cart-section > h3 {
+    text-align: right;
+    margin-top: 25px;
+    color: var(--olive);
+    font-size: 23px;
+}
+
+
+/* Checkout Section */
+
+.checkout-section {
+    max-width: 850px;
+    margin: 40px auto 80px;
+    padding: 35px;
+    background-color: #F1EDE4;
+    border-radius: 16px;
+}
+
+.checkout-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--olive);
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+#checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#checkout-form label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d4cabb;
+    border-radius: 8px;
+    background-color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+    border-color: var(--coffee);
+    box-shadow: 0 0 0 3px rgba(121,82,57,0.12);
+}
+
+#checkout-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#checkout-form button {
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--coffee);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+#checkout-form button:hover {
+    background-color: var(--olive);
+}
+
+
+/* Order Confirmation */
+
+#order-message {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #e4eadf;
+    border-radius: 12px;
+    color: var(--olive);
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+#order-message h2 {
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .cart-section,
+    .checkout-section {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cart-section,
+    .checkout-section {
+        padding: 22px 16px;
+        margin-top: 35px;
+        margin-bottom: 35px;
+    }
+
+    .cart-section h2,
+    .checkout-section h2 {
+        font-size: 26px;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-item-controls {
+        flex-wrap: wrap;
+    }
+
+    .cart-section > h3 {
+        font-size: 20px;
+    }
+
+    .menu-card {
+        max-width: 100%;
+    }
+
+}
