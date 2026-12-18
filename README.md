@@ -43,3 +43,31 @@ Frontend completed. Backend development with Python and Flask is planned for a f
 ---
 
 Created as part of my Full Stack Development learning journey.
+## Backend Development
+
+The backend development has started using Python and Flask.
+
+### Current Progress
+- Flask installed successfully.
+- Virtual environment configured.
+- Flask application created.
+- Frontend connected to Flask.
+- Local development server running successfully.
+
+### Requirements
+- Python 3
+- Flask 3.1.3
+
+### Run Locally
+
+1. Clone the repository.
+2. Create a virtual environment.
+3. Install dependencies:
+
+   pip install -r requirements.txt
+
+4. Run the application:
+
+   python app.py
+
+5. Open http://127.0.0.1:5000 in your browser.

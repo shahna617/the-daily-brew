@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +7,8 @@
 
     <title>The Daily Brew | Coffee & More</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -62,8 +62,6 @@
         <img src="https://i.pinimg.com/736x/95/8e/94/958e94e4ecc4af04af38165f74a74b76.jpg"
              alt="Fresh coffee served in a beautiful café">
     </div>
-    <button onclick="showWelcome()">Say Hello</button>
-    <h2 id="welcomeText">Welcome to The Daily Brew ☕</h2>
 
 </section>
 
@@ -74,7 +72,8 @@
 <section id="about" class="about">
 
     <div class="about-image">
-        <img src="images/cafe-story.jpg"
+        <img src="{{ url_for('static', filename='images/cafe-story.jpg') }}"
+     alt="Cozy interior of The Daily Brew cafe">
         alt="Cozy interior of The Daily Brew cafe">
     </div>
 
@@ -273,7 +272,8 @@
         <img src="https://i.pinimg.com/736x/ea/82/df/ea82df375393b9980685116e440c1dc5.jpg"
              alt="Coffee being prepared">
 
-        <img src="images/cafe-interior.jpg"
+    <img src="{{ url_for('static', filename='images/cafe-interior.jpg') }}"
+     alt="Cozy cafe interior">
              alt="Cozy cafe interior">
 
     </div>
@@ -318,6 +318,6 @@
 
 </footer>
 
-<script src="script.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
