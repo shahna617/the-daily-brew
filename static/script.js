@@ -3,6 +3,7 @@
 // THE DAILY BREW - SHOPPING CART
 // ===================================
 
+
 // 1. Create an empty cart
 let cart = [];
 
@@ -38,7 +39,7 @@ buttons.forEach(function(button) {
 
         }
 
-        // Clear old confirmation when a new item is added
+        // Clear old confirmation
         document.getElementById("order-message").innerHTML = "";
 
         displayCart();
@@ -105,6 +106,7 @@ function displayCart() {
             </div>
 
             <div class="cart-item-controls">
+
                 <button type="button" onclick="changeQuantity(${index}, -1)">−</button>
 
                 <span>${item.quantity}</span>
@@ -114,6 +116,7 @@ function displayCart() {
                 <button type="button" class="remove-btn" onclick="removeItem(${index})">
                     Remove
                 </button>
+
             </div>
 
             <strong class="item-subtotal">
@@ -139,68 +142,19 @@ const checkoutForm = document.getElementById("checkout-form");
 
 checkoutForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
-
-    // Prevent checkout with an empty cart
+    // Check whether cart is empty
     if (cart.length === 0) {
+
+        // Stop form submission
+        event.preventDefault();
+
         alert("Your cart is empty! Please add some products.");
+
         return;
+
     }
 
-    // Get customer details
-    const customerName = document.getElementById("customer-name").value.trim();
-    const customerEmail = document.getElementById("customer-email").value.trim();
-    const customerPhone = document.getElementById("customer-phone").value.trim();
-    const customerAddress = document.getElementById("customer-address").value.trim();
-
-    // Calculate order total
-    let total = 0;
-
-    cart.forEach(function(item) {
-        total += item.price * item.quantity;
-    });
-
-    // Display order confirmation safely
-    const orderMessage = document.getElementById("order-message");
-
-    orderMessage.innerHTML = "";
-
-    const heading = document.createElement("h2");
-    heading.textContent = `Thank you, ${customerName}! ☕`;
-
-    const message = document.createElement("p");
-    message.textContent = "Your order has been received.";
-
-    const email = document.createElement("p");
-    email.textContent = `Email: ${customerEmail}`;
-
-    const phone = document.createElement("p");
-    phone.textContent = `Phone: ${customerPhone}`;
-
-    const address = document.createElement("p");
-    address.textContent = `Delivery Address: ${customerAddress}`;
-
-    const amount = document.createElement("h3");
-    amount.textContent = `Total Amount: ₹${total}`;
-
-    const closing = document.createElement("p");
-    closing.textContent = "We'll prepare your order with love!";
-
-    orderMessage.append(
-        heading,
-        message,
-        email,
-        phone,
-        address,
-        amount,
-        closing
-    );
-
-    // Empty the cart and reset the form
-    cart = [];
-
-    displayCart();
-
-    checkoutForm.reset();
+    // If cart has products, allow normal form submission.
+    // Browser will send customer details to Flask.
 
 });

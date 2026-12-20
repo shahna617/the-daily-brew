@@ -185,12 +185,13 @@
 
     <h2>Checkout</h2>
 
-    <form id="checkout-form">
+    <form id="checkout-form" action="/place-order" method="POST">
 
         <label for="customer-name">Your Name</label>
         <input
             type="text"
             id="customer-name"
+            name="customer_name"
             placeholder="Enter your name"
             required
         >
@@ -199,6 +200,7 @@
         <input
             type="email"
             id="customer-email"
+            name="customer_email"
             placeholder="Enter your email"
             required
         >
@@ -207,6 +209,7 @@
         <input
             type="tel"
             id="customer-phone"
+            name="customer_phone"
             placeholder="Enter your phone number"
             required
         >
@@ -214,6 +217,7 @@
         <label for="customer-address">Delivery Address</label>
         <textarea
             id="customer-address"
+            name="customer_address"
             placeholder="Enter your address"
             required
         ></textarea>

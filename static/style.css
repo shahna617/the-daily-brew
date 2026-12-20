@@ -1044,3 +1044,11 @@ button {
     }
 
 }
+
+/* Back to Home button positioning */
+.back-home-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+

@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed | The Daily Brew</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="checkout-section">
+
+        <h1>Thank You, {{ customer_name }}! ☕</h1>
+
+        <h2>Your order has been received.</h2>
+
+        <p>We'll prepare your order with love!</p>
+
+<div class="back-home-container">
+    <a href="/" class="order-btn">Back to Home</a>
+</div>
+
+
+    </div>
+
+</body>
+</html>

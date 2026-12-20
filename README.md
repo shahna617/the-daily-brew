@@ -71,3 +71,35 @@ The backend development has started using Python and Flask.
    python app.py
 
 5. Open http://127.0.0.1:5000 in your browser.
+
+## Backend Development
+
+The backend is being developed using Python and Flask.
+
+### Completed
+- Created Flask application.
+- Connected the frontend to Flask.
+- Created customer checkout form.
+- Added POST route to receive customer details.
+- Created an order confirmation page.
+
+### Technologies
+- HTML
+- CSS
+- JavaScript
+- Python
+- Flask
+
+### Run Locally
+
+1. Clone this repository.
+2. Create a virtual environment.
+3. Install dependencies:
+
+   pip install -r requirements.txt
+
+4. Run the application:
+
+   python app.py
+
+5. Open http://127.0.0.1:5000 in your browser.
