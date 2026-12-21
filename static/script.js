@@ -137,24 +137,12 @@ function displayCart() {
 }
 
 
-// 7. Checkout form
 const checkoutForm = document.getElementById("checkout-form");
 
 checkoutForm.addEventListener("submit", function(event) {
 
-    // Check whether cart is empty
-    if (cart.length === 0) {
+    const cartData = document.getElementById("cart-data");
 
-        // Stop form submission
-        event.preventDefault();
-
-        alert("Your cart is empty! Please add some products.");
-
-        return;
-
-    }
-
-    // If cart has products, allow normal form submission.
-    // Browser will send customer details to Flask.
+    cartData.value = JSON.stringify(cart);
 
 });

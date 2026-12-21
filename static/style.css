@@ -1052,3 +1052,21 @@ button {
     justify-content: center;
 }
 
+.error-message {
+    color: #d93025;
+    background-color: #ffeaea;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.error-message {
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f5c2c7;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0 25px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 16px;
+}

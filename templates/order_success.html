@@ -20,6 +20,19 @@
 
         <h2>Your order has been received.</h2>
 
+
+<h3>Your Ordered Products</h3>
+
+<ul>
+    {% for item in cart %}
+        <li>
+            {{ item.name }} -
+            Quantity: {{ item.quantity }}
+        </li>
+    {% endfor %}
+</ul>
+     <h3>Total Amount: ₹{{ total }}</h3>
+
         <p>We'll prepare your order with love!</p>
 
 <div class="back-home-container">
