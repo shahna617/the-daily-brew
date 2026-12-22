@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - The Daily Brew</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-login-body">
+
+    <div class="login-container">
+
+        <div class="login-icon">☕</div>
+
+        <h1>The Daily Brew</h1>
+        <p class="login-subtitle">ADMIN PORTAL</p>
+
+        <h2>Welcome Back!</h2>
+        <p class="login-description">Login to manage customer orders.</p>
+
+        {% if error %}
+            <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter admin username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login to Dashboard</button>
+
+        </form>
+
+        <a href="/" class="login-back">← Back to Website</a>
+
+    </div>
+
+</body>
+</html>

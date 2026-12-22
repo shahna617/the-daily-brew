@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - The Daily Brew</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-container">
+
+        <aside class="admin-sidebar">
+            <h2>☕ Daily Brew</h2>
+            <p>ADMIN PANEL</p>
+
+            <a href="/">Visit Website</a>
+            <a href="/orders" class="active">Order History</a>
+            <a href="/admin/logout" class="logout-link">Logout</a>
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome to The Daily Brew management panel.</p>
+                </div>
+            </header>
+
+            <section class="admin-stats">
+
+                <div class="admin-card">
+                    <h3>Total Orders</h3>
+                    <h2>{{ order_details|length }}</h2>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Total Sales</h3>
+                    <h2>₹{{ order_details|sum(attribute='order.5') }}</h2>
+                </div>
+
+            </section>
+
+            <section class="orders-section">
+
+                <h2>Recent Orders</h2>
+
+                {% if order_details %}
+
+                    {% for details in order_details %}
+
+                        <div class="admin-order-card">
+
+                            <h3>Order #{{ details.order[0] }}</h3>
+
+                            <p><strong>Customer:</strong> {{ details.order[1] }}</p>
+                            <p><strong>Email:</strong> {{ details.order[2] }}</p>
+                            <p><strong>Phone:</strong> {{ details.order[3] }}</p>
+                            <p><strong>Address:</strong> {{ details.order[4] }}</p>
+
+                            <h4>Ordered Products</h4>
+
+                            {% for item in details["items"] %}
+                                <p>
+                                    {{ item[2] }} —
+                                    {{ item[4] }} × ₹{{ item[3] }}
+                                    = ₹{{ item[5] }}
+                                </p>
+                            {% endfor %}
+
+                            <h3 class="order-total">
+                                Total: ₹{{ details.order[5] }}
+                            </h3>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No orders found.</p>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

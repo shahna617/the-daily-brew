@@ -1,35 +1,32 @@
 # ☕ The Daily Brew
 
-A responsive café website built using HTML, CSS, JavaScript, Python, and Flask.
+A full-stack coffee shop website built using **HTML, CSS, JavaScript, Python, Flask and SQLite**.
 
-## About the Project
+Customers can explore the café menu, add products to their cart and place orders. Administrators can securely log in to view and manage customer order information.
 
-The Daily Brew is a café website where customers can explore the menu, add products to a shopping cart, and place orders through a checkout form.
+## ✨ Features
 
-## Features
+### Customer Website
+- Responsive coffee shop landing page.
+- About, Menu and Contact sections.
+- Add products to shopping cart.
+- Increase and decrease product quantities.
+- Automatic cart total calculation.
+- Customer checkout form.
+- Order confirmation page.
+- Form validation and error handling.
 
-- Responsive café landing page
-- Menu with product prices
-- Add to Cart functionality
-- Increase and decrease product quantities
-- Remove products from the cart
-- Automatic cart total calculation
-- Customer checkout form
-- Flask backend integration
-- Server-side product and quantity validation
-- Empty cart validation
-- Order confirmation page
-- Error messages for invalid orders
+### Admin Dashboard
+- Secure admin login.
+- Password hashing using Werkzeug.
+- Private configuration using environment variables.
+- View customer orders.
+- View customer contact information.
+- View ordered products, quantities and prices.
+- View total orders and total sales.
+- Admin logout and protected order history.
 
-## Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Python
-- Flask
-
-## Menu
+## ☕ Menu
 
 | Product | Price |
 |---|---:|
@@ -38,31 +35,135 @@ The Daily Brew is a café website where customers can explore the menu, add prod
 | Chocolate Cake | ₹200 |
 | Iced Latte | ₹160 |
 
-## How to Run the Project
+## 🛠️ Technologies Used
 
-1. Clone the repository.
-2. Create a virtual environment:
+- HTML5
+- CSS3
+- JavaScript
+- Python
+- Flask
+- SQLite
+- Jinja2
+- python-dotenv
 
-   `python -m venv venv`
+## 📁 Project Structure
 
-3. Activate the virtual environment:
+```text
+the-daily-brew/
+│
+├── app.py
+├── database.py
+├── daily_brew.db
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   ├── index.html
+│   ├── order_success.html
+│   ├── error.html
+│   ├── orders.html
+│   └── admin_login.html
+│
+└── static/
+    ├── style.css
+    ├── script.js
+    └── images/
+```
 
-   `venv\Scripts\activate`
+## 🚀 How to Run the Project
 
-4. Install dependencies:
+### 1. Clone the repository
 
-   `pip install -r requirements.txt`
+```bash
+git clone https://github.com/shahna617/the-daily-brew.git
+```
 
-5. Run the Flask application:
+### 2. Open the project folder
 
-   `python app.py`
+```bash
+cd the-daily-brew
+```
 
-6. Open `http://127.0.0.1:5000` in your browser.
+### 3. Create a virtual environment
 
-## Project Status
+```bash
+python -m venv venv
+```
 
-The frontend and main Flask backend functionality are completed, including checkout, order calculation, and validation.
+### 4. Activate the virtual environment
 
-## Author
+Windows PowerShell:
 
-Shahna MC
+```powershell
+.\venv\Scripts\Activate
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure environment variables
+
+Create a `.env` file in the project root.
+
+Add:
+
+```env
+SECRET_KEY=your_random_secret_key
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=your_generated_password_hash
+```
+
+Generate a password hash using:
+
+```bash
+python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('YourPrivatePassword'))"
+```
+
+Generate a random secret key using:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Never upload your `.env` file or private credentials to GitHub.
+
+### 7. Run the application
+
+```bash
+python app.py
+```
+
+Open the customer website:
+
+`http://127.0.0.1:5000/`
+
+Admin login:
+
+`http://127.0.0.1:5000/admin/login`
+
+Admin dashboard:
+
+`http://127.0.0.1:5000/orders`
+
+## 🔐 Security
+
+- Admin passwords are stored as password hashes.
+- Environment variables store sensitive configuration.
+- The admin dashboard requires authentication.
+- Logged-out users are redirected to the admin login page.
+
+**Note:** This is a learning project. Additional security configuration is required before production deployment.
+
+## 👩‍💻 Developer
+
+**Shahna MC**
+
+GitHub: [shahna617](https://github.com/shahna617)
+
+---
+
+Made with ☕ and ❤️
