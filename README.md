@@ -53,7 +53,6 @@ the-daily-brew/
 │
 ├── app.py
 ├── database.py
-├── daily_brew.db
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
