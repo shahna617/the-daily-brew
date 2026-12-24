@@ -1,13 +1,20 @@
+
 import os
-from dotenv import load_dotenv
-from werkzeug.security import check_password_hash
-from flask import session, redirect, url_for
-import sqlite3
 import json
 
-from flask import Flask, render_template, request
+from dotenv import load_dotenv
+from werkzeug.security import check_password_hash
+from flask import (
+    Flask,
+    render_template,
+    request,
+    session,
+    redirect,
+    url_for
+)
 
 from database import (
+    get_db_connection,
     create_orders_table,
     create_order_items_table,
     save_order,
@@ -15,13 +22,16 @@ from database import (
 )
 
 
+# Load environment variables
+load_dotenv()
+
+
 # Create our Flask application
 app = Flask(__name__)
-load_dotenv()
 app.secret_key = os.getenv("SECRET_KEY")
 
 
-# Create database tables
+# Create PostgreSQL database tables
 create_orders_table()
 create_order_items_table()
 
@@ -106,7 +116,7 @@ def place_order():
                 scroll_to_checkout=True
             )
 
-    # Save customer details in database
+    # Save customer details in PostgreSQL
     order_id = save_order(
         customer_name,
         customer_email,
@@ -115,7 +125,7 @@ def place_order():
         total
     )
 
-    # Save ordered products in database
+    # Save ordered products in PostgreSQL
     save_order_items(order_id, verified_cart)
 
     # Show order confirmation page
@@ -127,45 +137,50 @@ def place_order():
     )
 
 
+# Admin orders page
 @app.route("/orders")
 def view_orders():
 
+    # Check whether admin is logged in
     if not session.get("admin_logged_in"):
         return redirect(url_for("admin_login"))
 
-    connection = sqlite3.connect("daily_brew.db")
-    cursor = connection.cursor()
+    # Connect to PostgreSQL
+    with get_db_connection() as connection:
 
-    # Get all customer orders
-    cursor.execute("SELECT * FROM orders")
-    orders = cursor.fetchall()
-
-    # Get products for each order
-    order_details = []
-
-    for order in orders:
-
-        order_id = order[0]
-
-        cursor.execute(
-            "SELECT * FROM order_items WHERE order_id = ?",
-            (order_id,)
+        # Get all customer orders
+        cursor = connection.execute(
+            "SELECT * FROM orders ORDER BY id DESC"
         )
 
-        items = cursor.fetchall()
+        orders = cursor.fetchall()
 
-        order_details.append({
-            "order": order,
-            "items": items
-        })
+        # Get products for each order
+        order_details = []
 
-    connection.close()
+        for order in orders:
+
+            order_id = order[0]
+
+            items_cursor = connection.execute(
+                "SELECT * FROM order_items WHERE order_id = %s",
+                (order_id,)
+            )
+
+            items = items_cursor.fetchall()
+
+            order_details.append({
+                "order": order,
+                "items": items
+            })
 
     return render_template(
         "orders.html",
         order_details=order_details
     )
 
+
+# Admin login route
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
 
@@ -192,6 +207,7 @@ def admin_login():
     return render_template("admin_login.html")
 
 
+# Admin logout route
 @app.route("/admin/logout")
 def admin_logout():
 

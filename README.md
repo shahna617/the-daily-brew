@@ -1,8 +1,8 @@
 # ☕ The Daily Brew
 
-A full-stack coffee shop website built using **HTML, CSS, JavaScript, Python, Flask and SQLite**.
+A full-stack coffee shop website built using **HTML, CSS, JavaScript, Python, Flask and PostgreSQL**.
 
-Customers can explore the café menu, add products to their cart and place orders. Administrators can securely log in to view and manage customer order information.
+Customers can explore the cafe menu, add products to their cart and place orders. Administrators can securely log in to view customer orders and their details.
 
 ## ✨ Features
 
@@ -23,7 +23,7 @@ Customers can explore the café menu, add products to their cart and place order
 - View customer orders.
 - View customer contact information.
 - View ordered products, quantities and prices.
-- View total orders and total sales.
+- View order totals.
 - Admin logout and protected order history.
 
 ## ☕ Menu
@@ -42,9 +42,12 @@ Customers can explore the café menu, add products to their cart and place order
 - JavaScript
 - Python
 - Flask
-- SQLite
+- PostgreSQL
+- Neon Database
+- Psycopg
 - Jinja2
 - python-dotenv
+- Vercel
 
 ## 📁 Project Structure
 
@@ -70,7 +73,7 @@ the-daily-brew/
     └── images/
 ```
 
-## 🚀 How to Run the Project
+## 🚀 How to Run the Project Locally
 
 ### 1. Clone the repository
 
@@ -108,29 +111,38 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root.
 
-Add:
+Add the following variables:
 
 ```env
 SECRET_KEY=your_random_secret_key
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=your_generated_password_hash
+DATABASE_URL=your_neon_postgresql_connection_string
 ```
 
-Generate a password hash using:
+Get your PostgreSQL connection string from your Neon dashboard.
+
+Generate a password hash:
 
 ```bash
 python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('YourPrivatePassword'))"
 ```
 
-Generate a random secret key using:
+Generate a random secret key:
 
 ```bash
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Never upload your `.env` file or private credentials to GitHub.
+### 7. Create PostgreSQL tables
 
-### 7. Run the application
+```bash
+python database.py
+```
+
+This creates the `orders` and `order_items` tables in your Neon PostgreSQL database.
+
+### 8. Run the application
 
 ```bash
 python app.py
@@ -138,30 +150,56 @@ python app.py
 
 Open the customer website:
 
-`http://127.0.0.1:5000/`
+http://127.0.0.1:5000/
 
 Admin login:
 
-`http://127.0.0.1:5000/admin/login`
+http://127.0.0.1:5000/admin/login
 
-Admin dashboard:
+Admin orders:
 
-`http://127.0.0.1:5000/orders`
+http://127.0.0.1:5000/orders
+
+## 🗄️ Database
+
+The application uses **Neon PostgreSQL** as its database.
+
+Two database tables are used:
+
+- `orders` – stores customer details and order totals.
+- `order_items` – stores products, quantities and prices associated with each order.
+
+The database connection is managed using Psycopg and the `DATABASE_URL` environment variable.
+
+## 🌐 Deployment
+
+The application is deployed using Vercel.
+
+To configure the deployment, add these environment variables in the Vercel project settings:
+
+- `DATABASE_URL`
+- `SECRET_KEY`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD_HASH`
+
+Connect the GitHub repository to Vercel and deploy the application.
+
+Make sure all required environment variables are configured before deployment.
 
 ## 🔐 Security
 
 - Admin passwords are stored as password hashes.
-- Environment variables store sensitive configuration.
-- The admin dashboard requires authentication.
-- Logged-out users are redirected to the admin login page.
+- Sensitive configuration is stored in environment variables.
+- The `.env` file is excluded from Git using `.gitignore`.
+- Admin order history is protected by login authentication.
 
-**Note:** This is a learning project. Additional security configuration is required before production deployment.
+Never upload your `.env` file or private credentials to GitHub.
 
 ## 👩‍💻 Developer
 
 **Shahna MC**
 
-GitHub: [shahna617](https://github.com/shahna617)
+GitHub: https://github.com/shahna617
 
 ---
 
