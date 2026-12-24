@@ -1,148 +1,179 @@
-
-// ===================================
-// THE DAILY BREW - SHOPPING CART
-// ===================================
-
+// The Daily Brew - Shopping Cart
 
 // 1. Create an empty cart
 let cart = [];
 
 
-// 2. Select Add to Cart buttons
-const buttons = document.querySelectorAll(".add-to-cart");
+// 2. Select HTML elements
+const addToCartButtons = document.querySelectorAll(".add-to-cart");
+
+const cartItemsContainer = document.getElementById("cart-items");
+const cartCount = document.getElementById("cart-count");
+const cartTotal = document.getElementById("cart-total");
+
+const checkoutForm = document.getElementById("checkout-form");
+const cartDataInput = document.getElementById("cart-data");
 
 
-// 3. Add products to cart
-buttons.forEach(function(button) {
+// 3. Add products to the cart
+addToCartButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
 
-        const name = button.dataset.name;
-        const price = Number(button.dataset.price);
+        const productName = button.dataset.name;
+        const productPrice = Number(button.dataset.price);
 
         // Check whether the product already exists
-        const existingItem = cart.find(function(item) {
-            return item.name === name;
+        const existingProduct = cart.find(function(item) {
+            return item.name === productName;
         });
 
-        if (existingItem) {
+        if (existingProduct) {
 
-            existingItem.quantity++;
+            existingProduct.quantity++;
 
         } else {
 
             cart.push({
-                name: name,
-                price: price,
+                name: productName,
+                price: productPrice,
                 quantity: 1
             });
 
         }
 
-        // Clear old confirmation
-        document.getElementById("order-message").innerHTML = "";
-
-        displayCart();
+        updateCart();
 
     });
 
 });
 
 
-// 4. Increase or decrease product quantity
-function changeQuantity(index, amount) {
+// 4. Display the cart
+function updateCart() {
 
-    if (!cart[index]) return;
+    cartItemsContainer.innerHTML = "";
 
-    cart[index].quantity += amount;
-
-    // Remove product if quantity reaches zero
-    if (cart[index].quantity <= 0) {
-        cart.splice(index, 1);
-    }
-
-    displayCart();
-
-}
-
-
-// 5. Remove a product completely
-function removeItem(index) {
-
-    cart.splice(index, 1);
-
-    displayCart();
-
-}
-
-
-// 6. Display cart products and calculate total
-function displayCart() {
-
-    const cartItems = document.getElementById("cart-items");
-    const cartCount = document.getElementById("cart-count");
-    const cartTotal = document.getElementById("cart-total");
-
-    cartItems.innerHTML = "";
-
-    let total = 0;
-    let count = 0;
+    let totalItems = 0;
+    let totalPrice = 0;
 
     if (cart.length === 0) {
 
-        cartItems.textContent = "Your cart is empty.";
+        cartItemsContainer.textContent = "Your cart is empty.";
 
     }
 
     cart.forEach(function(item, index) {
 
-        const itemElement = document.createElement("div");
-        itemElement.classList.add("cart-item");
+        totalItems += item.quantity;
 
-        itemElement.innerHTML = `
-            <div class="cart-item-info">
-                <strong>${item.name}</strong>
-                <span>₹${item.price} each</span>
-            </div>
+        const subtotal = item.price * item.quantity;
 
-            <div class="cart-item-controls">
+        totalPrice += subtotal;
 
-                <button type="button" onclick="changeQuantity(${index}, -1)">−</button>
+        // Create cart item container
+        const cartItem = document.createElement("div");
+        cartItem.className = "cart-item";
 
-                <span>${item.quantity}</span>
+        // Product name
+        const productName = document.createElement("span");
+        productName.textContent = item.name;
 
-                <button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+        // Product price
+        const productPrice = document.createElement("span");
+        productPrice.textContent = "₹" + item.price;
 
-                <button type="button" class="remove-btn" onclick="removeItem(${index})">
-                    Remove
-                </button>
+        // Quantity controls
+        const controls = document.createElement("div");
+        controls.className = "cart-item-controls";
 
-            </div>
+        // Decrease button
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.textContent = "-";
 
-            <strong class="item-subtotal">
-                ₹${item.price * item.quantity}
-            </strong>
-        `;
+        decreaseButton.addEventListener("click", function() {
 
-        cartItems.appendChild(itemElement);
+            item.quantity--;
 
-        total += item.price * item.quantity;
-        count += item.quantity;
+            if (item.quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+
+        });
+
+        // Quantity display
+        const quantityDisplay = document.createElement("span");
+        quantityDisplay.textContent = item.quantity;
+
+        // Increase button
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.textContent = "+";
+
+        increaseButton.addEventListener("click", function() {
+
+            item.quantity++;
+
+            updateCart();
+
+        });
+
+        // Remove button
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.className = "remove-button";
+
+        removeButton.addEventListener("click", function() {
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+        });
+
+        // Add controls
+        controls.appendChild(decreaseButton);
+        controls.appendChild(quantityDisplay);
+        controls.appendChild(increaseButton);
+        controls.appendChild(removeButton);
+
+        // Add everything to the cart item
+        cartItem.appendChild(productName);
+        cartItem.appendChild(productPrice);
+        cartItem.appendChild(controls);
+
+        cartItemsContainer.appendChild(cartItem);
 
     });
 
-    cartCount.innerText = count;
-    cartTotal.innerText = total;
+
+    // 5. Update cart count and total
+    cartCount.textContent = totalItems;
+
+    cartTotal.textContent = totalPrice;
 
 }
 
 
-const checkoutForm = document.getElementById("checkout-form");
+// 6. Send cart data to Flask when customer submits the form
+if (checkoutForm) {
 
-checkoutForm.addEventListener("submit", function(event) {
+    checkoutForm.addEventListener("submit", function() {
 
-    const cartData = document.getElementById("cart-data");
+        // Convert the JavaScript cart into JSON
+        const cartJSON = JSON.stringify(cart);
 
-    cartData.value = JSON.stringify(cart);
+        // Store JSON in the hidden HTML input
+        cartDataInput.value = cartJSON;
 
-});
+    });
+
+}
+
+
+// 7. Display the initial empty cart
+updateCart();

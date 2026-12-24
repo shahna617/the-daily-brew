@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,31 +13,35 @@
 
 <body>
 
-    <div class="checkout-section">
+    <div class="checkout-section order-success-container">
 
         <h1>Thank You, {{ customer_name }}! ☕</h1>
 
         <h2>Your order has been received.</h2>
 
+        <h3>Your Ordered Products</h3>
 
-<h3>Your Ordered Products</h3>
+        <ul class="success-order-list">
+            {% for item in cart %}
+                <li>
+                    {{ item.name }} -
+                    Quantity: {{ item.quantity }}
+                </li>
+            {% endfor %}
+        </ul>
 
-<ul>
-    {% for item in cart %}
-        <li>
-            {{ item.name }} -
-            Quantity: {{ item.quantity }}
-        </li>
-    {% endfor %}
-</ul>
-     <h3>Total Amount: ₹{{ total }}</h3>
+        <h3 class="success-total">Total Amount: ₹{{ total }}</h3>
 
-        <p>We'll prepare your order with love!</p>
+        <div class="love-message">
+            <p>We'll prepare your order with love! ❤️</p>
+            <div class="love-line"></div>
+        </div>
 
-<div class="back-home-container">
-    <a href="/" class="order-btn">Back to Home</a>
-</div>
-
+        <div class="back-home-container">
+            <a href="{{ url_for('home') }}" class="order-btn">
+                ← Back to Home
+            </a>
+        </div>
 
     </div>
 
